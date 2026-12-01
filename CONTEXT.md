@@ -45,6 +45,14 @@ _Avoid_: Site-Backup, Controller-Backup
 Das Einstellungs-Backup aus dem Migrations-Controller, in dem die gewünschte Site die Default-Site ist und das auf dem Ziel-Gateway eingespielt wird.
 _Avoid_: Settings-Backup, Restore-Datei
 
+**Nur-VLAN-Netz**:
+Ein Netz, das in UniFi nur als VLAN definiert ist, weil bisher eine Fremd-Firewall es geroutet hat.
+_Avoid_: VLAN-only, Third-Party-Netz
+
+**Netz-Vorgaben**:
+Eine Datei pro Site mit Gateway-IP und DHCP-Bereich für jedes Nur-VLAN-Netz, das auf dem Ziel-Gateway geroutet werden soll.
+_Avoid_: Netzplan, Site-Konfiguration
+
 **Namenstausch**:
 Das Vertauschen der Site-Namen der gewünschten Site und der leeren Default-Site im Migrations-Controller.
 _Avoid_: Umbenennen (das ändert nur die Site-Bezeichnung)
@@ -58,3 +66,11 @@ _Avoid_: DNS-Trick, DNS-Override
 **Ausreißer**:
 Ein Gerät, das die Inform-Umleitung nicht erreicht (z. B. wegen eines fest eingetragenen DNS-Servers) und einzeln umgezogen werden muss.
 _Avoid_: Straggler, Nachzügler
+
+**Vorab-Prüfung**:
+Die Prüfung vor der Umstellung, die nur den Site-Export auswertet (Inform-URL, nötiger DNS-Eintrag, Geräte mit festem DNS, Nur-VLAN-Netze).
+_Avoid_: Preflight
+
+**Nach-Prüfung**:
+Die Prüfung nach der Umstellung, die das Ziel-Gateway abfragt und zeigt, welche Geräte aus dem Site-Export angekommen sind und welche fehlen.
+_Avoid_: Post-Check
